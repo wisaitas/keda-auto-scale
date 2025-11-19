@@ -5,16 +5,16 @@ metadata:
 spec:
   scaleTargetRef:
     name: app                    # ชื่อ deployment ที่จะ scale
-  minReplicaCount: 0             # จำนวน pod ต่ำสุด (scale to zero)
+  minReplicaCount: 1             # จำนวน pod ต่ำสุด (zero to n)
   maxReplicaCount: 3            # จำนวน pod สูงสุด
-  pollingInterval: 10            # KEDA จะเช็ค metrics ทุกๆ 15 วินาที
-  cooldownPeriod: 300            # รอ 300 วินาที (5 นาที) ก่อน scale down to zero
+  pollingInterval: 7            # KEDA จะเช็ค metrics ทุกๆ 5 วินาที
+  cooldownPeriod: 180            # รอ 180 วินาที (3 นาที) ก่อน scale down to zero
   triggers:
   - type: prometheus
     metadata:
       serverAddress: http://prometheus.default.svc.cluster.local:9090
       metricName: http_requests_per_minute
       query: sum(rate(http_requests_total[1m])) * 60  # RPM รวมทั้งหมด
-      threshold: "10"              # ถ้า RPM > 10 จะ scale up
+      threshold: "100"              # ถ้า RPM > 10 จะ scale up
     # Advanced: Scale based on value
     # ถ้า RPM = 100, threshold = 10 -> จะมี 100/10 = 10 pods

@@ -38,12 +38,45 @@ docker exec -it keda-auto-scale-control-plane \
 
 # apply
 
+```bash
 kubectl apply -f deployment/k8s/app/
 
 kubectl apply -f deployment/k8s/prometheus/
+```
+
+# install keda using helm
+
+helm repo add kedacore https://kedacore.github.io/charts
+
+helm repo list
+
+helm repo update
+
+helm install <release_name> <repo-name>/<chart_name> --namespace <namespace> --create-namespace
+helm install keda kedacore/keda --namespace keda --create-namespace
+
+kubectl get pods -n keda
+
+# apply scaledobject
+
+```bash
+kubectl apply -f deployment/k8s/keda/
+
+kubectl get pods -w
+kubectl get hpa
+```
 
 # logs
 
+```bash
 kubectl logs -l app=app --tail=10 --prefix
 
 kubectl logs -l app=prometheus --tail=50
+```
+
+# query prometheus
+
+```bash
+sum(http_requests_per_minute)
+sum(rate(http_requests_total[1m])) * 60
+```
