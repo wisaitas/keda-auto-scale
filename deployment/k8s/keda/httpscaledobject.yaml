@@ -1,0 +1,26 @@
+apiVersion: http.keda.sh/v1alpha1
+kind: HTTPScaledObject
+metadata:
+  name: appv2-http-scaledobject
+  namespace: default
+spec:
+  # Target deployment และ service
+  scaleTargetRef:
+    name: appv2
+    service: appv2
+    port: 8081
+  
+  # จำนวน replicas
+  replicas:
+    min: 0                    # 🎯 Scale to Zero! ประหยัดทรัพยากร
+    max: 10                   # สูงสุด 10 pods
+  
+  # Scaling metric - เลือกอันใดอันหนึ่ง
+  scalingMetric:
+    requestRate:
+      granularity: 1s         # วัดทุก 1 วินาที
+      targetValue: 100        # 100 requests/second ต่อ pod
+      window: 1m              # ดูค่าเฉลี่ยจาก 1 นาทีที่ผ่านมา
+  
+  # การจัดการ pending requests
+  targetPendingRequests: 200  # ถ้ามี pending requests > 200 จะ scale up ทันที

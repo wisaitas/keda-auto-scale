@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: appv2
+  labels:
+    app: appv2
+spec:
+  replicas: 0  # จะให้ KEDA HTTP Add-on จัดการ (scale to zero!)
+  selector:
+    matchLabels:
+      app: appv2
+  template:
+    metadata:
+      labels:
+        app: appv2
+    spec:
+      containers:
+      - name: appv2
+        imagePullPolicy: IfNotPresent
+        image: app:1.0.0  # ใช้ image เดิมได้เลย
+        ports:
+        - containerPort: 8081
+          name: http
+        env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "250m"
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        # Health checks สำคัญมาก เพื่อให้ HTTP Add-on รู้ว่า pod พร้อมหรือยัง
+        livenessProbe:
+          httpGet:
+            path: /hello-world
+            port: 8081
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /hello-world
+            port: 8081
+          initialDelaySeconds: 3
+          periodSeconds: 5

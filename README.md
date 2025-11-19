@@ -60,7 +60,7 @@ kubectl get pods -n keda
 # apply scaledobject
 
 ```bash
-kubectl apply -f deployment/k8s/keda/
+kubectl apply -f deployment/k8s/keda/scaledobject.yaml
 
 kubectl get pods -w
 kubectl get hpa
