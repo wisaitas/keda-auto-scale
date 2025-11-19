@@ -5,7 +5,7 @@ metadata:
 spec:
   scaleTargetRef:
     name: app                    # ชื่อ deployment ที่จะ scale
-  minReplicaCount: 1             # จำนวน pod ต่ำสุด (zero to n)
+  minReplicaCount: 1             # จำนวน pod ต่ำสุด (1 to n)
   maxReplicaCount: 3            # จำนวน pod สูงสุด
   pollingInterval: 7            # KEDA จะเช็ค metrics ทุกๆ 5 วินาที
   cooldownPeriod: 180            # รอ 180 วินาที (3 นาที) ก่อน scale down to zero
