@@ -6,7 +6,6 @@ import (
 
 	"github.com/caarlos0/env/v11"
 	"github.com/gofiber/fiber/v2"
-	"github.com/gofiber/fiber/v2/middleware/logger"
 	"github.com/joho/godotenv"
 	"github.com/wisaitas/keda-auto-scale/internal/app"
 )
@@ -28,7 +27,7 @@ type App struct {
 func NewApp() *App {
 	fiberApp := fiber.New()
 
-	fiberApp.Use(logger.New())
+	newMiddleware(fiberApp)
 
 	return &App{
 		fiberApp: fiberApp,
@@ -39,6 +38,12 @@ func (i *App) Start() error {
 	i.fiberApp.Get("/hello-world", func(c *fiber.Ctx) error {
 		return c.JSON(fiber.Map{
 			"message": "Hello, World!",
+		})
+	})
+
+	i.fiberApp.Get("/metrics/rps", func(c *fiber.Ctx) error {
+		return c.JSON(fiber.Map{
+			"rps": GetCurrentRPS(),
 		})
 	})
 

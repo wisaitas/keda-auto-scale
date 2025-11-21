@@ -4,13 +4,22 @@
 kind create cluster --name keda-auto-scale # general kind
 or
 kind create cluster --name keda-auto-scale --config deployment/kind/kind-config.yaml # kind with port mapping
+or
+helm install keda kedacore/keda \
+  --namespace keda \
+  --create-namespace \
+  --version 2.14.0 \
+  --wait
 ```
 
 # teardown
 
 ```bash
+lsof -ti:8080 | xargs kill -9
 kind delete cluster --name keda-auto-scale
 docker rm -f $(docker ps -aq)
+helm repo remove kedacore
+kind delete cluster --name keda-auto-scale
 ```
 
 # build image
@@ -54,6 +63,11 @@ helm repo update
 helm install <release_name> <repo-name>/<chart_name> --namespace <namespace> --create-namespace
 helm install keda kedacore/keda --namespace keda --create-namespace
 helm install http-add-on kedacore/keda-add-ons-http --namespace keda
+or
+helm install http-add-on kedacore/keda-add-ons-http \
+  --namespace keda \
+  --wait \
+  --timeout 5m
 
 kubectl get pods -n keda
 ```

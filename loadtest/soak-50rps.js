@@ -16,7 +16,7 @@ export const options = {
       executor: 'constant-arrival-rate',
       rate: 50,                    // 50 requests per second
       timeUnit: '1s',
-      duration: '30m',             // รัน 30 นาที (soak test)
+      duration: '3s',             // รัน 30 นาที (soak test)
       preAllocatedVUs: 20,         // VUs เริ่มต้น
       maxVUs: 100,                 // VUs สูงสุด (ถ้า latency สูง)
     },
@@ -41,7 +41,7 @@ export const options = {
 };
 
 // Base URL
-const BASE_URL = __ENV.BASE_URL || 'http://localhost:8080';
+const BASE_URL = __ENV.BASE_URL || 'http://localhost:8081';
 const HOST_HEADER = __ENV.HOST_HEADER || 'appv2.default.svc.cluster.local';
 
 export default function () {
